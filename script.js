@@ -4,6 +4,8 @@ const lab = gh+'review-evidence-lab';
 const projects = {
   lore:['Redtail Studios · Co-founder & CTO','Lore','lore',`
     <p>Before we committed months to making a game, I wanted to know what players loved about similar games and what made them quit. We were spending five weeks trying to answer that question for a single idea.</p>
+    <h3>From a player comment to a game mechanic</h3>
+    <p>In our <a href="#coop">mobile game research</a>, I kept seeing requests to play with friends. I made the two-hawk puzzle above to illustrate the next step. Add a second player and one hawk can hold the switch while the other reaches the gem. The comment is fictional. The question I’d test is whether players want to depend on each other to solve a puzzle.</p>
     <h3>Start with a one-line pitch</h3>
     <p>I built Lore to connect that pitch to comparable games, player reviews and Twitch activity. A developer can question the comparison and follow a claim back to a player’s words. I built a web app and brought the workflow into Claude and ChatGPT.</p>
     <h3>Why did a popular game have zero reviews?</h3>
@@ -82,8 +84,98 @@ function story(){
   if($('#prev'))$('#prev').onclick=()=>{step--;story()};
   if($('#next'))$('#next').onclick=()=>{step++;story()};
 }
+// A hypothetical co-op mechanic for the Lore research note.
+function hawk(player, color, shade, light) {
+  return `<g class="hawk p${player}">
+    <g transform="translate(0 -1)">
+      <g class="float">
+        <path fill="#211835" d="M-18-3h9v-6h5v-4h11v2h4v5h4v5h-5v4h-4v3h-15v-2h-4v-2h-6z"/>
+        <path fill="${shade}" d="M-17-2h9v-6h6v-4h8v2h4v7h-1v5h-4v3H-8V3h-5v-2h-4z"/>
+        <path fill="${color}" d="M-14-2h8v-5h3v-4h10v2h2v6h-2v3h-12v2h-4v-2h-5z"/>
+        <path fill="#fff3d4" d="M-1-6h10v4h-3v4h-3v2h-5v-4h-3v-3h4z"/>
+        <path fill="#1d1837" d="M2-8h8v4h-2v2H3v-1H1v-4H-1v-2h3z"/>
+        <path fill="#e9ffff" d="M5-7h2v2H5z"/>
+        <path fill="#ffb934" d="M9-5h3v1h2v2h-2v-1H9zM-5 5h3v2h-4V6h1zM2 5h3v2H2z"/>
+        <path fill="${light}" d="M-2-12h8v1h-8zM-17-2h4v1h-4z"/>
+        <g class="wing">
+          <path fill="#271738" d="M-2 1h-9v-3h-3v-4h-2v-6h5v2h4v2h4v2h3v6h-2z"/>
+          <path fill="${color}" d="M-15-11h3v2h5v2h3v2h3v5h-9v-3h-3v-4h-2z"/>
+          <path fill="${light}" d="M-15-11h3v2h4v2h-4v-1h-3zM-6-6h2v2h-2z"/>
+          <path fill="${shade}" d="M-12-6h2v2h3v2h4v2h-7v-3h-2z"/>
+        </g>
+      </g>
+    </g>
+  </g>`;
+}
+
+function lorePreview() {
+  return `<div class="grove" role="group" aria-label="Lore co-op puzzle concept">
+    <svg viewBox="0 0 240 120" aria-hidden="true" shape-rendering="crispEdges">
+      <g class="fireflies" fill="#ffec87">
+        <path d="M26 49h1v4h-1zM25 50h3v1h-3zM118 33h2v2h-2zM157 58h1v1h-1zM71 75h2v2h-2zM213 30h2v2h-2zM121 87h2v2h-2zM57 48h2v2h-2z"/>
+      </g>
+      <path fill="#1b173c" d="M36 81v-5h4v-3h20v3h4v5zM133 79h20v6h-20zM133 32h20v5h-20z"/>
+      <path class="pad" fill="#ff816b" d="M40 79v-5h20v5z"/>
+      <path fill="#fff4b7" d="M42 74h16v1H42z"/>
+      <g class="gate">
+        <path fill="#ff5287" opacity=".33" d="M136 35h14v46h-14z"/>
+        <path fill="#f73e82" d="M140 36h6v44h-6z"/>
+        <path fill="#ffd7d9" d="M142 36h2v44h-2z"/>
+        <path fill="#431843" d="M134 53h3v-5h3v-2h6v2h3v5h3v13h-18z"/>
+        <path fill="#ffdca4" d="M136 55h3v-6h8v6h3v9h-14z"/>
+        <path fill="#6f235a" d="M141 51h4v4h-4zM142 57h2v5h-2z"/>
+      </g>
+      <path fill="#bb9adc" d="M134 79h18v2h-18zM134 36h18v2h-18z"/>
+      <g class="gem">
+        <path fill="#653656" d="M178 54l5-7h15l5 7-12 15z"/>
+        <path fill="#ffb126" d="M180 54l4-5h13l4 5-10 12z"/>
+        <path fill="#fff98c" d="M180 54l4-5h13l4 5z"/>
+        <path fill="#fffddd" d="M186 54l5-5 4 5zM175 46h5v1h-5zM177 44h1v5h-1zM203 60h5v1h-5zM205 58h1v5h-1z"/>
+        <path fill="#fa712d" d="M195 54h6l-10 12z"/>
+        <path fill="#ffea64" d="M186 54h9l-4 12z"/>
+      </g>
+      ${hawk(2,'#38cace','#2f719b','#9bffeb')}
+      ${hawk(1,'#ff613d','#bc3150','#ffaf55')}
+      <g fill="#ffef9e" class="burst">
+        <path d="M166 49h6v2h-6zM168 47h2v6h-2zM197 32h6v2h-6zM199 30h2v6h-2zM212 61h6v2h-6zM214 59h2v6h-2zM182 73h6v2h-6zM184 71h2v6h-2zM171 68h2v2h-2zM209 42h2v2h-2z"/>
+      </g>
+    </svg>
+    <div class="thought" aria-live="polite"><strong>Sample player feedback</strong><span>“I wish we could play together.”</span></div>
+    <button class="still" type="button" aria-label="Pause animation" title="Pause animation"><span aria-hidden="true"></span></button>
+    <button class="join" type="button"><svg width="21" height="16" viewBox="0 0 21 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M3 1h15v2h2v5h1v7h-4v-2h-2v-2H6v2H4v2H0V8h1V3h2zm2 3v2H3v2h2v2h2V8h2V6H7V4zm8 3v2h2V7zm3-3v2h2V4z"/></svg><span>Add player 2</span></button>
+  </div>`;
+}
+
+function mountPreview(root) {
+  const stage=root.querySelector('.grove');
+  if(!stage)return;
+  const join=stage.querySelector('.join'),still=stage.querySelector('.still');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  function pause(value) {
+    stage.classList.toggle('paused',value);
+    still.title=value?'Play animation':'Pause animation';
+    still.setAttribute('aria-label',still.title);
+  }
+  still.onclick=()=>pause(!stage.classList.contains('paused'));
+  join.onclick=()=>{
+    const hero=stage.querySelector('.p1');
+    if(!stage.classList.contains('joined'))hero.style.setProperty('--start',getComputedStyle(hero).transform);
+    const coop=stage.classList.toggle('joined');
+    const staticMode=reduced.matches || stage.classList.contains('paused');
+    stage.classList.toggle('instant',staticMode);
+    stage.querySelector('.thought strong').textContent=coop?'Co-op idea':'Sample player feedback';
+    stage.querySelector('.thought span').textContent=coop?'One holds the switch. One flies through.':'“I wish we could play together.”';
+    join.querySelector('span').textContent=coop?'Play solo':'Add player 2';
+  };
+}
+
+
+$('#lore-demo').innerHTML=lorePreview();
+mountPreview($('#lore-demo'));
+
 function render(label,title,img,body){
-  article.innerHTML=(img?'<img src="'+img+'.svg" alt="">':'')+'<div class="category">'+label+'</div><h2 tabindex="-1" id="title">'+title+'</h2>'+body;
+  article.innerHTML=(img==='lore'?lorePreview():img?'<img src="'+img+'.svg" alt="">':'')+'<div class="category">'+label+'</div><h2 tabindex="-1" id="title">'+title+'</h2>'+body;
+  mountPreview(article);
   if(!dialog.open)dialog.showModal();
   else $('#title').focus({preventScroll:true});
   dialog.scrollTop=0;
