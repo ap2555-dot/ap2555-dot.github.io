@@ -92,7 +92,7 @@ h1{font-size:clamp(62px,13vw,86px);margin:19px 0;line-height:1}h1 br{display:non
 .lore-card .project{display:block}
 .lore-card h3{display:flex;align-items:center;justify-content:space-between}
 .lore-card h3 span{font:500 15px/1.4 -apple-system,BlinkMacSystemFont,Arial,sans-serif;letter-spacing:0;color:var(--accent);text-decoration:underline;text-underline-offset:4px}
-.grove{position:relative;isolation:isolate;aspect-ratio:2;overflow:hidden;border-radius:14px;container-type:inline-size;background:linear-gradient(0deg,#100f2bd9,transparent 27%),url(lore.svg) center/cover;color:white}
+.grove{position:relative;isolation:isolate;aspect-ratio:2;overflow:hidden;border-radius:14px;container-type:inline-size;background:linear-gradient(0deg,#100f2bd9,transparent 27%),url(lore.svg?v=hawks1) center/cover;color:white}
 article .grove{margin-bottom:25px}
 article .grove .thought{max-width:76%}
 .grove>svg{width:100%;height:100%;display:block}
