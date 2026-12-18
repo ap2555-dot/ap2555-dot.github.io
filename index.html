@@ -6,8 +6,8 @@
 <title>Amritha Parimala · Product &amp; Engineering</title>
 <meta name="description" content="I’m Amritha Parimala, co-founder and CTO at Redtail Studios and a Cornell MBA student. Explore my work in games, AI evaluation, healthcare and data engineering.">
 <link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="styles.css?v=hawks1">
-<script defer src="script.js?v=hawks1"></script>
+<link rel="stylesheet" href="styles.css?v=hello1">
+<script defer src="script.js?v=hello1"></script>
 </head>
 <body id="top">
 <a class="skip" href="#work">Skip to work</a>
@@ -21,7 +21,7 @@
 <section class="hero">
 <div class="scene"><div class="sky"></div><img class="portrait" src="amritha.png" fetchpriority="high" alt="Pixel portrait of Amritha Parimala overlooking Ithaca at sunset"><div class="stars" aria-hidden="true"></div></div>
 <div class="wrap intro">
-<div class="location"><svg width="16" height="18" viewBox="0 0 14 17" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M4 0h6v2h2v2h2v5h-2v2h-2v2H9v2H8v2H6v-2H5v-2H4v-2H2V9H0V4h2V2h2zm1 4v4h4V4z"/></svg>Ithaca, NY</div>
+<div class="location"><svg width="16" height="18" viewBox="0 0 14 17" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M4 0h6v2h2v2h2v5h-2v2h-2v2H9v2H8v2H6v-2H5v-2H4v-2H2V9H0V4h2V2h2zm1 4v4h4V4z"/></svg>Ithaca, NY<button id="replay-intro" type="button"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><path d="M3 8a7.2 7.2 0 1 1 1.2 6M3 3v5h5"/></svg>Replay intro</button></div>
 <h1>Hi, I’m<br><em>Amritha.</em></h1>
 <p>I co-founded a game studio and ended up building the tool we needed to decide which games to make.</p>
 <div class="role">CTO at Redtail Studios <span>·</span> Cornell MBA ’27</div>
@@ -55,4 +55,21 @@
 <footer class="wrap"><h2>Say <em>hello.</em></h2><a href="mailto:ap2555@cornell.edu">ap2555@cornell.edu</a>
 <div class="bar"><span>© 2026 Amritha Parimala</span><a href="https://www.linkedin.com/in/amritha-parimala-768b42141/">LinkedIn</a><a href="https://github.com/ap2555-dot">GitHub</a><a href="#resume">Résumé</a></div></footer>
 <dialog aria-labelledby="title"><form method="dialog"><button aria-label="Close" autofocus>×</button></form><article></article></dialog>
+<dialog id="welcome" aria-label="A message from Amritha" aria-describedby="hello-title hello-text">
+  <button type="button" class="skip-welcome" autofocus>Skip intro</button>
+  <div class="hello-stage">
+    <div class="hello-portrait"><img src="amritha.png" alt="Amritha’s pixel portrait" width="480" height="480"></div>
+    <div class="hello-copy">
+      <div class="sender">Incoming message · Amritha</div>
+      <div class="hello-bubble">
+        <div class="typing" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="hello-words">
+          <h2 id="hello-title">Welcome to my hood.</h2>
+          <p id="hello-text">I’m Amritha — a Product Manager and a builder. Let me walk you through my journey.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <button type="button" class="continue-welcome button">Walk through my journey</button>
+</dialog>
 </body></html>

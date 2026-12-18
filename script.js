@@ -224,3 +224,61 @@ for(const [x,y,s] of [[32,27,11],[92,17,15],[85,43,8],[43,37,14],[54,10,10],[25,
 }
 window.addEventListener('hashchange',route);
 route();
+
+// Replay the original welcome on home visits. Project links always open directly.
+const welcome = $('#welcome');
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const introTitle = $('#hello-title');
+const introBody = $('#hello-text');
+const message = [introTitle.textContent, introBody.textContent];
+let introTimer;
+function finishWelcome() {
+  clearTimeout(introTimer);
+  if(welcome.open) welcome.close();
+}
+function leaveWelcome() {
+  if (!welcome.open || welcome.classList.contains('leaving')) return;
+  if (motion.matches) return finishWelcome();
+  clearTimeout(introTimer);
+  welcome.classList.add('leaving');
+  introTimer=setTimeout(finishWelcome,440);
+}
+function playWelcome() {
+  if(dialog.open || welcome.open) return;
+  clearTimeout(introTimer);
+  welcome.className='';
+  const still=motion.matches;
+  [introTitle,introBody].forEach((node,i)=>{
+    node.setAttribute('aria-label',message[i]);
+    node.textContent=still?message[i]:'';
+  });
+  welcome.showModal();
+  welcome.scrollTop=0;
+  if(still) return;
+  function type(node,words,delay,done) {
+    let i=0;
+    function next() {
+      node.textContent=words.slice(0,++i);
+      if(i<words.length) introTimer=setTimeout(next,delay);
+      else done();
+    }
+    next();
+  }
+  welcome.classList.add('pending');
+  introTimer=setTimeout(()=>{
+    welcome.classList.remove('pending');
+    type(introTitle,message[0],48,()=>{
+      introTimer=setTimeout(()=>type(introBody,message[1],22,()=>{
+        introTimer=setTimeout(leaveWelcome,2850);
+      }),250);
+    });
+  },1650);
+}
+welcome.addEventListener('cancel',finishWelcome);
+welcome.addEventListener('click',leaveWelcome);
+welcome.addEventListener('keydown',e=>{
+  if(e.key==='Enter' || e.key===' '){e.preventDefault();leaveWelcome()}
+});
+$('#replay-intro').addEventListener('click',playWelcome);
+window.addEventListener('hashchange',finishWelcome);
+if(!location.hash || location.hash==='#top') playWelcome();
