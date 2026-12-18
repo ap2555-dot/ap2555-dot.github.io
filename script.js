@@ -217,11 +217,6 @@ function theme(light){
 }
 $('.theme').onclick=()=>theme(!document.documentElement.classList.contains('light'));
 try{theme(localStorage.getItem('theme')==='light')}catch{}
-for(const [x,y,s] of [[32,27,11],[92,17,15],[85,43,8],[43,37,14],[54,10,10],[25,59,8],[80,66,12],[95,74,9],[45,79,12]]){
-  const star=document.createElement('i');
-  star.style.cssText='left:'+x+'%;top:'+y+'%;height:'+s+'px;width:'+s+'px;animation-delay:-'+(x%9)/3+'s';
-  $('.stars').append(star);
-}
 window.addEventListener('hashchange',route);
 route();
 
