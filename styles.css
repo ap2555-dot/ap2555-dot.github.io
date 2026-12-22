@@ -134,12 +134,50 @@ article .grove .thought{max-width:76%}
   .grove button{min-height:29px;bottom:4%}
 }
 /* Opening message */
-#welcome{margin:0;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;border:0;border-radius:0;color:#f7f6f1;background:#0d101d;overflow:auto;padding:clamp(64px,9vh,96px) 5vw 5vh;--glow:#c7fa7e;isolation:isolate}
+/* Cover the phone safe area while keeping the homepage content inside it. */
+body.home {
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px)
+    env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+}
+html:has(#welcome[open]:not(.leaving)) {
+  background: #0d101d;
+  color-scheme: dark;
+  overscroll-behavior: none;
+}
+html:has(#welcome[open]:not(.leaving)) body.home {
+  background: #0d101d;
+}
+#welcome {
+  --welcome-top: clamp(64px, 9vh, 96px);
+  --welcome-side: 5vw;
+  --welcome-bottom: 5vh;
+  --skip-top: clamp(8px, 3vh, 32px);
+  --skip-right: 4vw;
+  --glow: #c7fa7e;
+  position: fixed;
+  inset: 0;
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  padding: calc(var(--welcome-top) + env(safe-area-inset-top, 0px))
+    max(var(--welcome-side), env(safe-area-inset-right, 0px))
+    calc(var(--welcome-bottom) + env(safe-area-inset-bottom, 0px))
+    max(var(--welcome-side), env(safe-area-inset-left, 0px));
+  color: #f7f6f1;
+  background: #0d101d;
+  overflow: auto;
+  isolation: isolate;
+}
 #welcome[open]{display:grid;align-content:safe center;justify-items:center;gap:clamp(20px,4vh,34px)}
-#welcome::backdrop{background:transparent;backdrop-filter:none}
+#welcome::backdrop{background:#0d101d;backdrop-filter:none}
+#welcome.leaving::backdrop{background:transparent}
 #welcome::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse at 30% 48%,#59478088,transparent 47%),linear-gradient(0deg,#19162f,transparent 50%),linear-gradient(90deg,#ac9bff0b 1px,transparent 1px),linear-gradient(#ac9bff0b 1px,transparent 1px);background-size:auto,auto,44px 44px,44px 44px}
 #welcome button:focus-visible{outline:2px solid var(--glow)}
-.skip-welcome{position:absolute;right:4vw;top:clamp(8px,3vh,32px);padding:10px 12px;font-size:15px;color:#d1d3e0}
+.skip-welcome{position:absolute;right:calc(var(--skip-right) + env(safe-area-inset-right, 0px));top:calc(var(--skip-top) + env(safe-area-inset-top, 0px));padding:10px 12px;font-size:15px;color:#d1d3e0}
 .skip-welcome:hover{color:var(--glow)}
 .hello-stage{display:grid;align-items:center;grid-template-columns:35% 57%;gap:8%;width:min(750px,82vw)}
 .hello-portrait{position:relative;animation:arrive .9s .06s cubic-bezier(.22,.85,.22,1) both}
@@ -164,7 +202,7 @@ article .grove .thought{max-width:76%}
 #welcome.leaving{animation:depart .44s cubic-bezier(.65,0,.2,1) both}
 @keyframes depart{to{transform:translateY(-100%);opacity:0}}
 @media(max-width:760px) and (orientation:portrait), (max-width:560px){
-  #welcome{padding-top:60px;padding-bottom:24px}
+  #welcome{--welcome-top:60px;--welcome-bottom:24px}
   #welcome[open]{gap:18px}
   #welcome::before{background-position:center}
   .hello-stage{grid-template-columns:1fr;gap:15px;width:min(82vw,324px);justify-items:center}
@@ -177,7 +215,7 @@ article .grove .thought{max-width:76%}
   .hello-words p{margin-top:8px;font-size:15px;min-height:5.8em}
 }
 @media(max-height:560px) and (min-width:561px){
-  #welcome{padding:30px 4vw 12px}
+  #welcome{--welcome-top:30px;--welcome-side:4vw;--welcome-bottom:12px;--skip-top:0px;--skip-right:1vw}
   #welcome[open]{gap:14px}
   .hello-stage{width:min(84vw,650px)}
   .hello-portrait{max-width:54vh;justify-self:center}
@@ -185,7 +223,6 @@ article .grove .thought{max-width:76%}
   .hello-words p{font-size:15px;margin-top:8px}
   .hello-bubble{padding:18px}
   .sender{font-size:11px;margin-bottom:10px}
-  .skip-welcome{top:0;right:1vw}
   .continue-welcome{min-height:38px;padding:8px 14px}
 }
 @media print{#welcome[open]{display:none}}
