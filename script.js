@@ -192,9 +192,17 @@ dialog.onclick=e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape')menu(false);
 });
+function updateBrowserTheme(){
+  const meta = $('meta[name="theme-color"]');
+  if (!meta) return;
+  const introOpen = $('#welcome[open]') !== null;
+  const light = document.documentElement.classList.contains('light');
+  meta.content = light && !introOpen ? '#ffffff' : '#0d101d';
+}
 function theme(light){
   document.documentElement.classList.toggle('light',light);
   $('.theme').setAttribute('aria-label',light?'Switch to dark theme':'Switch to light theme');
+  updateBrowserTheme();
   try{localStorage.setItem('portfolio-theme',light?'light':'dark')}catch{}
 }
 $('.theme').onclick=()=>theme(!document.documentElement.classList.contains('light'));
@@ -215,6 +223,7 @@ let introTimer;
 function finishWelcome() {
   clearTimeout(introTimer);
   if(welcome.open) welcome.close();
+  updateBrowserTheme();
 }
 function leaveWelcome() {
   if (!welcome.open || welcome.classList.contains('leaving')) return;
@@ -233,6 +242,7 @@ function playWelcome() {
     node.textContent=still?message[i]:'';
   });
   welcome.showModal();
+  updateBrowserTheme();
   welcome.scrollTop=0;
   if(still) return;
   function type(node,words,delay,done) {
