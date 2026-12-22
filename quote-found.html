@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How a real quote can back a bad answer · Amritha Parimala</title>
+<meta name="description" content="A Python citation checker, a fictional five-star café review and the gap between matching text and verifying a claim.">
+<link rel="canonical" href="https://ap2555-dot.github.io/quote-found.html"><link rel="icon" href="mark.svg">
+<script>try{if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('light')}catch{}</script>
+<style>*{box-sizing:border-box}
+:root{--bg:#0d101d;--card:#161c2b;--ink:#f7f6f1;--soft:#bdc6d9;--rule:#354056;--accent:#c7fa7e;--other:#9acbff;--ui:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color-scheme:dark}
+:root.light{--bg:#f6f7fb;--card:white;--ink:#161c2b;--soft:#46526b;--rule:#c6cedb;--accent:#386317;--other:#185b9b;color-scheme:light}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.65 Georgia,serif}
+a{color:var(--accent);text-underline-offset:.19em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+header,footer{width:min(91%,1060px);display:flex;align-items:center;justify-content:space-between;gap:14px;margin:auto;padding:23px 0;border-bottom:1px solid var(--rule);font:600 15px/1.5 var(--ui)}
+header a,footer a{text-decoration:none}header a:hover,footer a:hover{text-decoration:underline}
+header a:first-child{display:flex;align-items:center;gap:10px;color:var(--ink);letter-spacing:-.4px;font-size:18px}
+.light header img{filter:brightness(.54)}
+header a:nth-child(2){margin-left:auto}
+header button{border-radius:50%;width:34px;height:34px;padding:0;font-size:21px}
+main{max-width:850px;width:89%;margin:clamp(35px,6vw,78px) auto}
+.top{margin-bottom:40px}
+.tag,figcaption,.over{font:600 12px/1.4 ui-monospace,Menlo,monospace;letter-spacing:1.4px;text-transform:uppercase;color:var(--accent)}
+h1{font:650 clamp(39px,6.5vw,72px)/1.03 var(--ui);letter-spacing:-.055em;margin:17px 0 24px;text-wrap:balance;max-width:830px}
+.by{font:16px/1.55 var(--ui);color:var(--soft);border-top:1px solid var(--rule);padding-top:17px}
+.by b{color:var(--ink)}
+article{max-width:685px;margin:auto}
+p{margin:0 0 1.05em}
+article>p:first-of-type{font-size:1.18em;line-height:1.52}
+h2,h3{font:650 1.58em/1.18 var(--ui);letter-spacing:-.034em;margin:1.7em 0 .6em;text-wrap:balance}
+h3{font-size:1.21em}
+blockquote{margin:1.1em 0 1.35em;border-left:3px solid var(--accent);padding:5px 0 5px 1em;font:italic 1.2em/1.42 Georgia,serif}
+blockquote p{margin:0}
+table{border-collapse:collapse;width:100%;margin:25px 0;font:16px/1.48 var(--ui);font-variant-numeric:tabular-nums}
+th,td{padding:11px 6px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:.84em;color:var(--soft);vertical-align:bottom}
+pre{background:var(--card);padding:18px;font-size:16px;white-space:pre-wrap;border-radius:8px}
+figure{margin:31px -40px 36px;padding:30px 34px;background:var(--card);border:1px solid var(--rule);border-radius:18px;font:16px/1.48 var(--ui);font-variant-numeric:tabular-nums;break-inside:avoid}
+figcaption{margin-bottom:17px}
+figcaption+strong{display:block;font-size:21px;letter-spacing:-.025em;margin-bottom:12px}
+figcaption span{color:var(--soft)}
+.flow{text-align:center}
+.flow figcaption{text-align:left}
+.node{border:1px solid var(--rule);background:var(--bg);border-radius:10px;padding:12px 10px;position:relative}
+.node b{display:block;font-size:17px;letter-spacing:-.018em}.node span{color:var(--soft);font-size:14px;display:block;margin:2px auto 0;text-wrap:balance}
+.single{width:75%;max-width:360px;margin:auto}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:24px;position:relative}
+.fork{position:relative;padding-top:42px}
+.fork:before,.fork .node:before,.arrow:before{content:"";position:absolute;left:50%;width:1.5px;background:var(--soft);height:21px;top:0}
+.fork:after{content:"";position:absolute;height:1.5px;background:var(--soft);left:calc(25% - 6px);right:calc(25% - 6px);top:20px}
+.fork .node:before{top:-22px}
+.fork .node:after,.arrow:after{content:"";width:8px;height:8px;position:absolute;left:calc(50% - 4px);top:-13px;border-right:2px solid var(--soft);border-bottom:2px solid var(--soft);transform:rotate(45deg)}
+.arrow{height:32px;position:relative}
+.arrow:before{height:27px}
+.arrow:after{top:17px}
+.result{border-color:var(--accent)}.result b{color:var(--accent)}
+.blue{border-color:var(--other)}.blue b{color:var(--other)}
+.aside{margin:18px 0 0;color:var(--soft);font-size:14px;text-align:left}
+button{background:transparent;color:var(--ink);border:1px solid var(--rule);border-radius:8px;cursor:pointer;font:600 14px/1.4 var(--ui);padding:10px 14px}
+button[aria-pressed=true],button:hover{color:var(--bg);background:var(--accent)}
+:focus-visible{outline:3px solid var(--other);outline-offset:3px}
+.options{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0 22px}
+input{accent-color:var(--accent);width:100%;margin:12px 0;cursor:pointer}
+label{display:flex;justify-content:space-between}
+.meter{height:10px;border-radius:6px;background:var(--rule);margin:5px 0 15px}
+.meter i{display:block;height:100%;background:var(--accent);border-radius:6px}
+.meter .alt{background:var(--other)}
+.barlabel{display:flex;justify-content:space-between;font-size:15px}
+.readout{border-top:1px solid var(--rule);margin-top:18px;padding-top:15px}
+.readout strong{color:var(--accent)}
+.example{font-size:17px;line-height:1.5;padding:14px 16px;background:var(--bg);border-radius:8px}
+.example p:last-child{margin:0}
+.example b{color:var(--other)}
+footer{border-bottom:none;border-top:1px solid var(--rule);padding-bottom:48px}
+footer a:last-child{text-align:right}
+@media(max-width:865px){figure{margin:25px 0;padding:22px}.top{max-width:685px;margin:0 auto 30px}}
+@media(max-width:560px){body{font-size:17px}header,footer{font-size:13px;gap:9px}header a:first-child{font-size:15px;gap:6px}header img{width:24px}figure{margin:24px -8px;padding:18px 12px}table{font-size:14px}td,th{padding:9px 3px}pre{padding:12px;font-size:13px}.by{font-size:14px}.pair{gap:12px}.fork:after{left:calc(25% - 3px);right:calc(25% - 3px)}.node{padding:11px 5px}.single{width:90%}.node b{font-size:15px}.node span{font-size:13px}.options{gap:5px}button{font-size:13px;padding:9px 10px}figcaption{font-size:11px}.example{font-size:15px;padding:12px}.readout{font-size:15px}footer{display:grid}footer a:last-child{text-align:left}}
+@media print{:root{--bg:white;--ink:black;--accent:#285912;--card:white;--soft:#344058;--rule:#8c94a2;--other:#185b9b;color-scheme:light}body{font-size:11pt}header,footer,.options,input{display:none}figure{margin:14pt 0;padding:12pt;print-color-adjust:exact}h1{font-size:32pt}h2,h3{break-after:avoid}main{margin:0 auto}}
+.fork+.fork:before{left:calc(75% + 6px)}th[align=right],td[align=right]{text-align:right}
+@media(max-width:560px){.fork+.fork:before{left:calc(75% + 3px)}}
+</style></head>
+<body>
+<header><a href="./#notes"><img alt="" src="mark.svg" width="31">Amritha Parimala</a><a href="./#notes">Research</a><button id="theme" aria-label="Switch color theme">◐</button></header>
+<main><div class="top"><div class="tag">Independent research / AI evaluation</div>
+<h1>How a real quote can back a bad answer</h1>
+<div class="by"><b>Amritha Parimala</b> &nbsp;·&nbsp; December 22, 2026</div></div>
+<article><p>I gave a fictional café five stars and wrote this review.</p>
+<blockquote>
+<p>I love the coffee. I waited twenty minutes to order.</p>
+</blockquote>
+<p>Now imagine an AI summary with a heading that says <strong>Fast service</strong>. Underneath it, there’s a perfectly accurate quote from me.</p>
+<blockquote>
+<p>I love the coffee.</p>
+</blockquote>
+<p>My citation checker would pass that quote. That’s what bothers me about putting a little green check beside a sentence. What exactly am I promising the reader?</p>
+<h2>What I actually tested</h2>
+<p>I wrote a small <a href="https://github.com/ap2555-dot/review-evidence-lab">Python exercise</a> to work out which parts of a citation I could verify mechanically. Start with one review. Give it a source, a café ID and a review ID. A proposed citation has to tell me all three and supply the words it wants to quote.</p>
+<p>I look up the record first. Searching the whole collection for a sentence like “I love the coffee” would make it remarkably easy to find the right words at the wrong café.</p>
+<figure class="flow"><figcaption>Citation checker <span> / One batch at a time</span></figcaption><div class="node single"><b>Proposed citation</b><span>Source, café, review ID and excerpt</span></div><div class="arrow" aria-hidden="true"></div><div class="node single"><b>Find the review</b><span>Look up all three parts of the key</span></div><div class="pair fork"><div class="node "><b>Source missing</b><span>Return “missing source”</span></div><div class="node "><b>Source found</b><span>Look for the exact excerpt</span></div></div><div class="pair fork"><div class="node "><b>Blank or absent</b><span>Return “unverified text”</span></div><div class="node "><b>Text matches</b><span>Check whether this key already passed</span></div></div><div class="pair fork"><div class="node blue"><b>Already used</b><span>Return “repeated source”</span></div><div class="node result"><b>First valid match</b><span>Save the key and return “matched”</span></div></div><p class="aside">The Python check ends here. A person still has to read the claim alongside the review to assess its meaning.</p></figure>
+<p>I keep a set of review keys I’ve already accepted in the current batch. One detail I care about is <strong>when</strong> a key goes into that set. Suppose the first quote is invented and the second is genuine. If I mark the record as used before I’ve matched the words, I lose the good quote along with the bad one.</p>
+<p>Try the examples below. Each starts with a fresh batch. In the last one, both excerpts come from the same review.</p>
+<figure class="demo"><figcaption>Try it <span> / Citation checks</span></figcaption><strong>Which citations pass?</strong><p class="aside">Fictional review A1 · “I love the coffee. I waited twenty minutes to order.”</p><div class="options"><button data-n="0">Exact match</button><button data-n="1">Wrong café</button><button data-n="2">Invented wording</button><button data-n="3">Two excerpts</button></div><div id="test" class="example" aria-live="polite"></div><p class="aside">This browser demo mirrors the source checks in the <a href="https://github.com/ap2555-dot/review-evidence-lab/blob/main/evidence.py">Python example</a>. It doesn’t score the claim.</p></figure>
+<p>The Python function returns a status for each excerpt. It never even receives the claim “Fast service.” That’s a fairly important omission if I’m tempted to give the whole answer a green check.</p>
+<h2>The sentence I’d keep on screen</h2>
+<p>I’d put the claim and the full review beside each other. The quoted words get a highlight. The sentence before and after stay visible, even on a phone.</p>
+<p>For this example I’d give a reviewer two claims to judge against the same text.</p>
+<table>
+<thead>
+<tr>
+<th>Claim</th>
+<th>My call</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>The reviewer liked the coffee.</td>
+<td>Supported</td>
+<td>They said so directly.</td>
+</tr>
+<tr>
+<td>The order was ready in twenty minutes.</td>
+<td>Unclear</td>
+<td>They waited twenty minutes <strong>to order</strong>. We don’t know when the coffee arrived.</td>
+</tr>
+</tbody></table>
+<p>The second one bothers me more than the invented quote. Every important word seems familiar. I can easily imagine skimming past it. The mistake is in which part of the wait the summary describes.</p>
+<p>My next test would pair each review with a claim and hide the star rating. I’d ask two people to mark the claim supported, contradicted or unclear, then compare where they disagreed. I haven’t run that study. The seven automated tests in the repository cover sampling and citation checks.</p>
+<h2>How much can one review tell me?</h2>
+<p>Even a supported claim about this visit tells me very little about the café on a Tuesday morning. And there’s another choice buried in any summary of several cafés. Which reviews got a chance to be quoted?</p>
+<p>In the <a href="./#sampling">sampling demo</a>, I gave three fictional cafés 24, 96 and 240 reviews. Set a limit of 12 per café and the smallest one gets a third of the available slots. Raise the limit to 48 and you include every one of its reviews, but its share drops to a fifth. That’s a count of examples. I can’t infer how much attention a model paid to each one.</p>
+<p>The label I’d put beside that first sentence is <strong>Quote found</strong>. Click it and you should be able to see exactly what I waited twenty minutes for.</p>
+</article></main>
+<footer><a href="./#notes">← All research</a><a href="eight-tickets.html">Eight tickets and a different answer →</a></footer>
+<script>
+const el=id=>document.getElementById(id);
+el('theme').onclick=()=>{const light=document.documentElement.classList.toggle('light');try{localStorage.setItem('theme',light?'light':'dark')}catch{}};
+const buttons=Array.from(document.querySelectorAll('[data-n]'));
+function select(n){buttons.forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.n)===n?'true':'false'))}
+buttons.forEach(b=>b.onclick=()=>show(Number(b.dataset.n)));
+
+const text='I love the coffee. I waited twenty minutes to order.';
+const source=new Map([['demo/A/1',text]]),first=['demo/A/1','I love the coffee.'];
+const cases=[[first],[['demo/B/1',first[1]]],[['demo/A/1','The service was fast.']],[first,['demo/A/1','I waited twenty minutes to order.']]];
+const notes=['The words match. Do they tell you anything about speed?','The citation points to café B. The review belongs to café A.','There’s no such sentence in the review.','Both sentences are genuine. They describe the same visit.'];
+function show(n){
+ select(n);const used=new Set();el('test').replaceChildren();
+ for(const [key,quote] of cases[n]){
+  const result=!source.has(key)?'missing source':(!quote.trim()||!source.get(key).includes(quote))?'unverified text':used.has(key)?'repeated source':'matched';
+  if(result==='matched')used.add(key);
+  const p=document.createElement('p'),b=document.createElement('b');b.textContent=result;
+  p.append('“'+quote+'” → ',b);el('test').append(p);
+ }
+ const note=document.createElement('p');note.textContent=notes[n];el('test').append(note);
+}
+show(0);
+</script></body></html>
