@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eight tickets and a different answer · Amritha Parimala</title>
+<meta name="description" content="A bike-share example showing how the mix of channels can change an AI summary.">
+<link rel="canonical" href="https://ap2555-dot.github.io/eight-tickets.html"><link rel="icon" href="mark.svg">
+<script>try{if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('light')}catch{}</script>
+<style>*{box-sizing:border-box}
+:root{--bg:#0d101d;--card:#161c2b;--ink:#f7f6f1;--soft:#bdc6d9;--rule:#354056;--accent:#c7fa7e;--other:#9acbff;--ui:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color-scheme:dark}
+:root.light{--bg:#f6f7fb;--card:white;--ink:#161c2b;--soft:#46526b;--rule:#c6cedb;--accent:#386317;--other:#185b9b;color-scheme:light}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.65 Georgia,serif}
+a{color:var(--accent);text-underline-offset:.19em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+header,footer{width:min(91%,1060px);display:flex;align-items:center;justify-content:space-between;gap:14px;margin:auto;padding:23px 0;border-bottom:1px solid var(--rule);font:600 15px/1.5 var(--ui)}
+header a,footer a{text-decoration:none}header a:hover,footer a:hover{text-decoration:underline}
+header a:first-child{display:flex;align-items:center;gap:10px;color:var(--ink);letter-spacing:-.4px;font-size:18px}
+.light header img{filter:brightness(.54)}
+header a:nth-child(2){margin-left:auto}
+header button{border-radius:50%;width:34px;height:34px;padding:0;font-size:21px}
+main{max-width:850px;width:89%;margin:clamp(35px,6vw,78px) auto}
+.top{margin-bottom:40px}
+.tag,figcaption,.over{font:600 12px/1.4 ui-monospace,Menlo,monospace;letter-spacing:1.4px;text-transform:uppercase;color:var(--accent)}
+h1{font:650 clamp(39px,6.5vw,72px)/1.03 var(--ui);letter-spacing:-.055em;margin:17px 0 24px;text-wrap:balance;max-width:830px}
+.by{font:16px/1.55 var(--ui);color:var(--soft);border-top:1px solid var(--rule);padding-top:17px}
+.by b{color:var(--ink)}
+article{max-width:685px;margin:auto}
+p{margin:0 0 1.05em}
+article>p:first-of-type{font-size:1.18em;line-height:1.52}
+h2,h3{font:650 1.58em/1.18 var(--ui);letter-spacing:-.034em;margin:1.7em 0 .6em;text-wrap:balance}
+h3{font-size:1.21em}
+blockquote{margin:1.1em 0 1.35em;border-left:3px solid var(--accent);padding:5px 0 5px 1em;font:italic 1.2em/1.42 Georgia,serif}
+blockquote p{margin:0}
+table{border-collapse:collapse;width:100%;margin:25px 0;font:16px/1.48 var(--ui);font-variant-numeric:tabular-nums}
+th,td{padding:11px 6px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:.84em;color:var(--soft);vertical-align:bottom}
+pre{background:var(--card);padding:18px;font-size:16px;white-space:pre-wrap;border-radius:8px}
+figure{margin:31px -40px 36px;padding:30px 34px;background:var(--card);border:1px solid var(--rule);border-radius:18px;font:16px/1.48 var(--ui);font-variant-numeric:tabular-nums;break-inside:avoid}
+figcaption{margin-bottom:17px}
+figcaption+strong{display:block;font-size:21px;letter-spacing:-.025em;margin-bottom:12px}
+figcaption span{color:var(--soft)}
+.flow{text-align:center}
+.flow figcaption{text-align:left}
+.node{border:1px solid var(--rule);background:var(--bg);border-radius:10px;padding:12px 10px;position:relative}
+.node b{display:block;font-size:17px;letter-spacing:-.018em}.node span{color:var(--soft);font-size:14px;display:block;margin:2px auto 0;text-wrap:balance}
+.single{width:75%;max-width:360px;margin:auto}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:24px;position:relative}
+.fork{position:relative;padding-top:42px}
+.fork:before,.fork .node:before,.arrow:before{content:"";position:absolute;left:50%;width:1.5px;background:var(--soft);height:21px;top:0}
+.fork:after{content:"";position:absolute;height:1.5px;background:var(--soft);left:calc(25% - 6px);right:calc(25% - 6px);top:20px}
+.fork .node:before{top:-22px}
+.fork .node:after,.arrow:after{content:"";width:8px;height:8px;position:absolute;left:calc(50% - 4px);top:-13px;border-right:2px solid var(--soft);border-bottom:2px solid var(--soft);transform:rotate(45deg)}
+.arrow{height:32px;position:relative}
+.arrow:before{height:27px}
+.arrow:after{top:17px}
+.result{border-color:var(--accent)}.result b{color:var(--accent)}
+.blue{border-color:var(--other)}.blue b{color:var(--other)}
+.aside{margin:18px 0 0;color:var(--soft);font-size:14px;text-align:left}
+button{background:transparent;color:var(--ink);border:1px solid var(--rule);border-radius:8px;cursor:pointer;font:600 14px/1.4 var(--ui);padding:10px 14px}
+button[aria-pressed=true],button:hover{color:var(--bg);background:var(--accent)}
+:focus-visible{outline:3px solid var(--other);outline-offset:3px}
+.options{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0 22px}
+input{accent-color:var(--accent);width:100%;margin:12px 0;cursor:pointer}
+label{display:flex;justify-content:space-between}
+.meter{height:10px;border-radius:6px;background:var(--rule);margin:5px 0 15px}
+.meter i{display:block;height:100%;background:var(--accent);border-radius:6px}
+.meter .alt{background:var(--other)}
+.barlabel{display:flex;justify-content:space-between;font-size:15px}
+.readout{border-top:1px solid var(--rule);margin-top:18px;padding-top:15px}
+.readout strong{color:var(--accent)}
+.example{font-size:17px;line-height:1.5;padding:14px 16px;background:var(--bg);border-radius:8px}
+.example p:last-child{margin:0}
+.example b{color:var(--other)}
+footer{border-bottom:none;border-top:1px solid var(--rule);padding-bottom:48px}
+footer a:last-child{text-align:right}
+@media(max-width:865px){figure{margin:25px 0;padding:22px}.top{max-width:685px;margin:0 auto 30px}}
+@media(max-width:560px){body{font-size:17px}header,footer{font-size:13px;gap:9px}header a:first-child{font-size:15px;gap:6px}header img{width:24px}figure{margin:24px -8px;padding:18px 12px}table{font-size:14px}td,th{padding:9px 3px}pre{padding:12px;font-size:13px}.by{font-size:14px}.pair{gap:12px}.fork:after{left:calc(25% - 3px);right:calc(25% - 3px)}.node{padding:11px 5px}.single{width:90%}.node b{font-size:15px}.node span{font-size:13px}.options{gap:5px}button{font-size:13px;padding:9px 10px}figcaption{font-size:11px}.example{font-size:15px;padding:12px}.readout{font-size:15px}footer{display:grid}footer a:last-child{text-align:left}}
+@media print{:root{--bg:white;--ink:black;--accent:#285912;--card:white;--soft:#344058;--rule:#8c94a2;--other:#185b9b;color-scheme:light}body{font-size:11pt}header,footer,.options,input{display:none}figure{margin:14pt 0;padding:12pt;print-color-adjust:exact}h1{font-size:32pt}h2,h3{break-after:avoid}main{margin:0 auto}}
+.fork+.fork:before{left:calc(75% + 6px)}th[align=right],td[align=right]{text-align:right}
+@media(max-width:560px){.fork+.fork:before{left:calc(75% + 3px)}}
+</style></head>
+<body>
+<header><a href="./#notes"><img alt="" src="mark.svg" width="31">Amritha Parimala</a><a href="./#notes">Research</a><button id="theme" aria-label="Switch color theme">◐</button></header>
+<main><div class="top"><div class="tag">Independent research / Sampling</div>
+<h1>Eight tickets and a different answer</h1>
+<div class="by"><b>Amritha Parimala</b> &nbsp;·&nbsp; December 22, 2026</div></div>
+<article><p>If a bike-share company gave me 120 support tickets to read, I’d probably ask for a few extra phone calls. I’d want to hear what frustrated a rider enough to call someone.</p>
+<p>Say the team wants to know which problem comes up more often, a bike that won’t unlock or a ride that gets billed twice. How many extra calls could I ask for before I changed the answer?</p>
+<p>So I made up an inbox where I knew the answer. It took eight extra calls to tip the comparison the other way, on average. I didn’t need to run a language model to get there.</p>
+<h2>What’s in the inbox?</h2>
+<p>I gave each of 2,400 fictional tickets a single issue label. Here are the two I’m comparing. The remaining tickets cover other problems.</p>
+<table>
+<thead>
+<tr>
+<th>Channel</th>
+<th align="right">Tickets</th>
+<th align="right">Won’t unlock</th>
+<th align="right">Billed twice</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>App</td>
+<td align="right">1,800</td>
+<td align="right">252 (14%)</td>
+<td align="right">72 (4%)</td>
+</tr>
+<tr>
+<td>Phone</td>
+<td align="right">600</td>
+<td align="right">36 (6%)</td>
+<td align="right">168 (28%)</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td align="right"><strong>2,400</strong></td>
+<td align="right"><strong>288 (12%)</strong></td>
+<td align="right"><strong>240 (10%)</strong></td>
+</tr>
+</tbody></table>
+<p>I deliberately put more billing disputes in the phone queue. I can imagine calling about a charge on my card and reporting a broken lock through the app while I’m standing next to the bike. Whether real riders behave that way is a separate question.</p>
+<p>With the whole inbox in front of me, the answer is easy. Unlock failures lead by 48 tickets. Now suppose I want an AI assistant to summarize a smaller batch.</p>
+<h2>Give me eight more calls</h2>
+<p>The app accounts for three quarters of the inbox. Keeping that split gives me 90 app tickets and 30 calls. Assume I draw at random within each channel, without replacement. I’d expect 14.4 unlock failures and 12 double charges in a batch of 120.</p>
+<p>Try moving one slot at a time from the app to the phone queue. Watch what happens between 37 and 38 calls.</p>
+<figure class="demo"><figcaption>Try it <span> / 120 tickets</span></figcaption><label for="mix">Phone tickets <output for="mix" id="count">30</output></label><input id="mix" type="range" min="0" max="120" step="1" value="30"><div class="options"><button data-n="30">Inbox mix</button><button data-n="37">37 calls</button><button data-n="38">38 calls</button><button data-n="60">Half each</button></div><div class="barlabel">Unlock failures<b id="a"></b></div><div class="meter"><i id="abar" class=""></i></div><div class="barlabel">Double charges<b id="b"></b></div><div class="meter"><i id="bbar" class="alt"></i></div><div id="verdict" class="readout" aria-live="polite"></div><p class="aside">Expected counts, averaged over possible draws. The slider changes the allocation. It makes no AI calls.</p></figure>
+<p>Each time I swap an app ticket for a call, I lose 0.08 expected unlock failures (14% minus 6%) and gain 0.24 expected billing complaints (28% minus 4%). That closes the gap by 0.32 per swap.</p>
+<p>The original lead was 2.4. Divide that by 0.32 and you get 7.5. Seven swaps leave unlock failures ahead by 0.16. Eight put double charges ahead by the same amount.</p>
+<p>Of course, nobody opens a queue and finds 0.16 of a ticket. The decimals are averages over possible samples. With a gap that small I wouldn’t bet on which issue wins a particular batch. What changed was the direction I’d expect the summary to lean if it simply counted mentions.</p>
+<h2>Where I’d split the system</h2>
+<p>I’d still take those extra calls. If I’m trying to understand how a rider ends up paying twice, listening to billing disputes seems like a good use of my time. I just wouldn’t use that same batch to write the number at the top of the dashboard.</p>
+<figure class="flow"><figcaption>Proposed architecture <span> / Support dashboard</span></figcaption><div class="node single"><b>2,400 labeled tickets</b><span>Keep the ticket ID and channel</span></div><div class="pair fork"><div class="node "><b>Count every ticket</b><span>Group by channel and issue</span></div><div class="node "><b>Select 120 examples</b><span>Choose the mix of calls and app tickets</span></div></div><div class="pair"><div class="arrow" aria-hidden="true"></div><div class="arrow" aria-hidden="true"></div></div><div class="pair"><div class="node "><b>Calculate frequency</b><span>Issue count ÷ all tickets</span></div><div class="node "><b>Summarize with AI</b><span>Attach source IDs to each explanation</span></div></div><div class="pair"><div class="arrow" aria-hidden="true"></div><div class="arrow" aria-hidden="true"></div></div><div class="pair"><div class="node result"><b>Dashboard rate</b><span>12% unlock failures · 10% double charges</span></div><div class="node blue"><b>Cases to investigate</b><span>Open the linked tickets and check the explanation</span></div></div><p class="aside">The sample feeds the explanations. Only the full set of labels feeds the percentages.</p></figure>
+<p>In this example I already have labels for every ticket. I’d count them directly. I’d ask the model to help me tell the billing cases apart. Does a rider describe two receipts for a single ride? Did the app let them start a second rental while the first one was still open? I’d want a link to the ticket behind each explanation.</p>
+<h3>What if I can only afford to label 120?</h3>
+<p>I’d save the channel counts before drawing the sample. Then I’d estimate the rate of double charges separately within each channel and combine the two rates using the original inbox mix. Here’s a check using the known rates from the table.</p>
+<pre><code>(0.75 × 4%) + (0.25 × 28%) = 10%
+</code></pre>
+<p>With only the sample, I’d substitute the two observed rates and show uncertainty around the estimate. This correction depends on how I selected tickets within each channel. If I’d asked a support lead to send me the angriest calls, weighting by channel couldn’t undo that choice.</p>
+<p>There’s one more thing I’d ask before sending the chart to anyone. Did the rider who called about a refund also open a ticket in the app? If so, I’ve counted two tickets correctly. I still have no idea how many people were charged twice.</p>
+</article></main>
+<footer><a href="./#notes">← All research</a><a href="quote-found.html">How a real quote can back a bad answer →</a></footer>
+<script>
+const el=id=>document.getElementById(id);
+el('theme').onclick=()=>{const light=document.documentElement.classList.toggle('light');try{localStorage.setItem('theme',light?'light':'dark')}catch{}};
+const buttons=Array.from(document.querySelectorAll('[data-n]'));
+function select(n){buttons.forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.n)===n?'true':'false'))}
+buttons.forEach(b=>b.onclick=()=>show(Number(b.dataset.n)));
+
+function show(k){
+ const a=((120-k)*14+k*6),b=((120-k)*4+k*28);
+ select(k);el('count').value=k;el('mix').value=k;
+ for(const [id,num] of [['a',a],['b',b]]){
+  el(id).textContent=(num/100).toFixed(2);
+  el(id+'bar').style.width=(num/34)+'%';
+ }
+ el('verdict').innerHTML='<strong>'+ (120-k)+' app tickets and '+k+' calls.</strong> '+(a>b?'Unlock failures':'Double charges')+' lead by '+(Math.abs(a-b)/100).toFixed(2)+' tickets on average.';
+}
+el('mix').oninput=e=>show(Number(e.target.value));show(30);
+</script></body></html>
