@@ -1,19 +1,21 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Amritha Parimala · Product &amp; Engineering</title>
+<title>Amritha Parimala · AI Research, Product &amp; Engineering</title>
+<link rel="stylesheet" href="type.css">
+<script>try{document.documentElement.classList.toggle('light',localStorage.getItem('portfolio-theme')!=='dark')}catch{}</script>
 <meta name="description" content="I’m Amritha Parimala, co-founder and CTO at Redtail Studios and a Cornell MBA student. Explore my independent AI research, healthcare projects and game design work.">
 <link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="styles.css?v=compact1">
-<script defer src="script.js?v=fieldnotes2"></script>
+<link rel="stylesheet" href="styles.css?v=folio3">
+<script defer src="script.js?v=folio3"></script>
 </head>
 <body id="top">
 <a class="skip" href="#work">Skip to work</a>
 <header><div class="wrap bar">
 <a class="brand" href="#top"><img alt="" src="mark.svg" width="33" height="30">Amritha Parimala</a>
-<nav aria-label="Main" id="nav"><a href="#work">Work</a><a href="#notes">Research</a><a href="#story">My story</a><a href="#resume">Résumé</a></nav>
+<nav aria-label="Main" id="nav"><a href="#work">Work</a><a href="research.html">Research</a><a href="story.html">My story</a><a href="#resume">Résumé</a></nav>
 <button class="theme" aria-label="Switch to light theme" title="Switch theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle r="4" cx="12" cy="12"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg></button>
 <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
 </div></header>
@@ -21,11 +23,11 @@
 <section class="hero">
 <div class="scene"><img class="portrait" src="amritha.png" fetchpriority="high" alt="Pixel portrait of Amritha Parimala"></div>
 <div class="wrap intro">
-<div class="location"><svg width="16" height="18" viewBox="0 0 14 17" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M4 0h6v2h2v2h2v5h-2v2h-2v2H9v2H8v2H6v-2H5v-2H4v-2H2V9H0V4h2V2h2zm1 4v4h4V4z"/></svg>Ithaca, NY<button id="replay-intro" type="button"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><path d="M3 8a7.2 7.2 0 1 1 1.2 6M3 3v5h5"/></svg>Replay intro</button></div>
+<div class="location"><svg width="16" height="18" viewBox="0 0 14 17" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M4 0h6v2h2v2h2v5h-2v2h-2v2H9v2H8v2H6v-2H5v-2H4v-2H2V9H0V4h2V2h2zm1 4v4h4V4z"/></svg>New York</div>
 <h1>Hi, I’m <em>Amritha.</em></h1>
-<p>I co-founded a game studio. As an independent AI researcher, I study how models use evidence.</p>
+<p>I’m an independent AI researcher. I study how models use evidence. I also co-founded a game studio to evaluate video game ideas before we build them.</p>
 <div class="role">CTO at Redtail Studios <span>·</span> Cornell MBA ’27</div>
-<div class="actions"><a class="button" href="#work">Explore my work</a><a class="play" href="#story"><svg width="17" height="17" viewBox="0 0 14 14" fill="currentColor"><path d="M2 0h2v2h3v2h3v2h3v2h-3v2H7v2H4v2H2z"/></svg>Play my story</a></div>
+<div class="actions"><a class="button" href="#work">Explore my work</a><a class="play" href="story.html"><svg width="17" height="17" viewBox="0 0 14 14" fill="currentColor"><path d="M2 0h2v2h3v2h3v2h3v2h-3v2H7v2H4v2H2z"/></svg>Read my story</a></div>
 </div>
 </section>
 <section class="wrap section" id="work">
@@ -33,24 +35,17 @@
 <div class="grid">
 <div class="lore-card">
 <div id="lore-demo"></div>
-<a class="project" href="#lore"><div class="category">Redtail Studios · Game research</div><h3>Lore <span>About Lore</span></h3><p>I build Lore to help game developers explore an idea and decide what to prototype.</p></a>
+<a class="project" href="#lore"><div class="category">Redtail Studios · Game research</div><h3>Lore <span>About Lore</span></h3><p>I built Lore to help game developers decide which ideas are worth prototyping.</p></a>
 </div>
 <a class="project" href="#pulsecheck"><div class="art"><img src="pulse.svg" alt="Two chat bubbles over a waveform"></div><div class="category">Independent · AI engineering</div><h3>PulseCheck</h3><p>When a polite support ticket describes a serious problem, can a model tell the difference?</p></a>
 <a class="project" href="#guardant"><div class="art"><img loading="lazy" src="health.svg" alt="A pulse crossing a DNA double helix"></div><div class="category">Guardant Health · Enterprise AI</div><h3>From question to chart</h3><p>I built a Bedrock prototype in three days. Finance, Legal and Client Services took it further.</p></a>
 <a class="project" href="#keva"><div class="art"><img loading="lazy" src="homes.svg" alt="Homes with glowing windows at sunset"></div><div class="category">KevaAI · Product management</div><h3>The cost of a first home</h3><p>Why I pushed for a price filter and held back a monthly payment estimate.</p></a>
 </div>
 <h2 class="small">Other builds</h2>
-<div class="rows">
-<a href="#tracker">Cornell High Tech Club job tracker<span>JavaScript</span></a>
-<a href="#english">English practice for Malayalam speakers<span>Speech recognition</span></a>
-<a href="#trading">Five-minute trading forecasts<span>Python &amp; CNNs</span></a>
-</div></section>
-<section class="wrap section" id="notes"><h2>Independent research</h2>
-<div class="rows">
-<a href="eight-tickets.html">Eight tickets and a different answer<span>Article · Sampling</span></a>
-<a href="quote-found.html">How a real quote can back a bad answer<span>Article · AI evaluation</span></a>
-<a href="#sampling">Which café gets heard in an AI summary?<span>Interactive</span></a>
-<a href="#coop">Would a puzzle game be better with two players?<span>Design exercise</span></a>
+<div class="builds">
+<a href="#tracker"><span class="badge b0"><svg aria-hidden="true" viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16a1 1 0 0 1 1 1v11H3V8a1 1 0 0 1 1-1M9 7V4h6v3M3 11l9 2 9-2M12 12v3"/></svg></span><span><strong>Cornell internship tracker</strong>How I stopped a job filter from hiding “Leadership Development” roles.</span><span aria-hidden="true">→</span></a>
+<a href="#english"><span class="badge b1"><svg aria-hidden="true" viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h13v11H8l-5 4V4M16 9h5v12l-4-3h-5M6.5 8H13m-6.5 3h4"/></svg></span><span><strong>Spoken English for Malayalam speakers</strong>Bilingual lessons with listening exercises and a chance to speak back.</span><span aria-hidden="true">→</span></a>
+<a href="#trading"><span class="badge b2"><svg aria-hidden="true" viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v17h18M6 14l4-5 4 3 6-8m-5 0h5v5"/></svg></span><span><strong>Five minutes on the trading desk</strong>I trained a neural network to forecast the next five minutes of trading.</span><span aria-hidden="true">→</span></a>
 </div></section>
 </main>
 <footer class="wrap"><h2>Say <em>hello.</em></h2><a href="mailto:ap2555@cornell.edu">ap2555@cornell.edu</a>
@@ -66,11 +61,11 @@
         <div class="typing" aria-hidden="true"><i></i><i></i><i></i></div>
         <div class="hello-words">
           <h2 id="hello-title">Welcome to my hood.</h2>
-          <p id="hello-text">I’m Amritha — a Product Manager and a builder. Let me walk you through my journey.</p>
+          <p id="hello-text">I’m Amritha. I make games and build AI tools. Want to see what I’ve been working on?</p>
         </div>
       </div>
     </div>
   </div>
-  <button type="button" class="continue-welcome button">Walk through my journey</button>
+  <button type="button" class="continue-welcome button">Come on in</button>
 </dialog>
 </body></html>
