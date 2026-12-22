@@ -3,8 +3,8 @@ const gh = 'https://github.com/ap2555-dot/';
 const lab = gh+'review-evidence-lab';
 const projects = {
   lore:['Redtail Studios · Co-founder & CTO','Lore','lore',`
-    <p>I co-founded Redtail Studios to make games. When I’m considering a game idea, I ask myself what I’d want to learn before spending a month building it.</p>
-    <p>As CTO, I build Lore, a research tool for game creators. I talk to developers about the decisions they face and turn those conversations into product features.</p>
+    <p>I co-founded Redtail Studios and built Lore to help developers evaluate video game ideas before they spend time prototyping them.</p>
+    <p>As CTO, I talk to developers about the decisions they face and use their feedback to improve Lore.</p>
     <h3>Try a design idea</h3>
     <p>The two hawks above are a fictional example I made for this portfolio. Select “Add player 2” and watch how a solo puzzle becomes a coordination challenge. Would you rather race a friend or rely on them to open the gate?</p>
     <div class="actions"><a class="button" href="https://redtail-studios.com/connectors">Explore Lore</a><a href="https://redtail-studios.com/">Visit Redtail Studios ↗</a></div>`],
@@ -249,7 +249,7 @@ function playWelcome() {
     welcome.classList.remove('pending');
     type(introTitle,message[0],48,()=>{
       introTimer=setTimeout(()=>type(introBody,message[1],22,()=>{
-        introTimer=setTimeout(leaveWelcome,2850);
+        introTimer=setTimeout(leaveWelcome,4200);
       }),250);
     });
   },1650);
