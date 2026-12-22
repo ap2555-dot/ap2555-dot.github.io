@@ -7,7 +7,7 @@ const projects = {
     <p>As CTO, I build Lore, a research tool for game creators. I talk to developers about the decisions they face and turn those conversations into product features.</p>
     <h3>Try a design idea</h3>
     <p>The two hawks above are a fictional example I made for this portfolio. Select “Add player 2” and watch how a solo puzzle becomes a coordination challenge. Would you rather race a friend or rely on them to open the gate?</p>
-    <div class="actions"><a class="button" href="https://redtail-studios.com/connectors">Explore Lore</a></div>`],
+    <div class="actions"><a class="button" href="https://redtail-studios.com/connectors">Explore Lore</a><a href="https://redtail-studios.com/">Visit Redtail Studios ↗</a></div>`],
   pulsecheck:['Independent project · Cloudflare','PulseCheck','pulse',`
     <p>“Thanks for looking into this. Our entire team still can’t log in.” I use examples like this one because a polite person can have a very urgent problem.</p>
     <h3>Three questions for each message</h3>
@@ -54,7 +54,7 @@ const projects = {
     <h3>The smallest test I’d run</h3><p>Give one player the clues and the other the controls. Then offer the same pair another round with a choice between playing together and solving separate puzzles.</p>
     <p>I’d watch what they choose and ask why. I’d also swap roles to check whether one person had all the fun.</p>`],
   resume:['Résumé','Amritha Parimala','',`
-    <p>Ithaca, NY · ap2555@cornell.edu · github.com/ap2555-dot</p>
+    <p>New York · ap2555@cornell.edu · github.com/ap2555-dot</p>
     <h3>Cornell Johnson · MBA, May 2027</h3><p>STEM MBA · Digital Technology Immersion · Forté Fellow<br>VP, Internship Education · High Tech Club</p>
     <h3>Redtail Studios · Co-founder & CTO</h3><p>Jan 2026 – present · Lead product and engineering for Lore, a research tool for game developers. Interview creators and build tools to help them decide what to prototype.</p>
     <h3>KevaAI · AI Product Manager Intern</h3><p>May – July 2026 · Worked with seven engineers and designers on home comparison, a grant calculator and an AI assistant for first-time buyers.</p>
@@ -64,20 +64,7 @@ const projects = {
     <h3>College of Engineering Trivandrum · 2019</h3><p>BTech, Applied Electronics and Instrumentation</p>
     <div class="actions"><button class="button" id="print">Print or save PDF</button></div>`]
 };
-const chapters = [
-  ['Bengaluru · 2019','I learned by teaching.','At Loonycorn I wrote examples for courses on Python, machine learning and Spark. I also traded intraday and built tools for our trading desk. It’s hard to ignore a clumsy workflow when you have to use it yourself.',''],
-  ['Hyderabad · 2024','My client hired me.','At Novus I listened to Guardant Health teams explain what was breaking and worked on the fixes. Then I joined Guardant as a product manager. I still wanted to write the code, so I spent a hackathon building a tool Finance could question in plain English.','health'],
-  ['Ithaca · 2025','I went back to school.','At Cornell Johnson I’m working toward my MBA. As VP of Internship Education for the High Tech Club, I’ve also had a very good reason to care about exactly which jobs our tracker misses.','ithaca'],
-  ['Redtail Studios · 2026','We wanted to make games.','I co-founded Redtail Studios. Today I’m the CTO, and my favorite part of the job is talking to developers about the games they want to make.','lore']
-];
 const dialog=$('dialog'), article=$('article');
-let step=0;
-function story(){
-  const [where,title,body,img]=chapters[step];
-  render(where+' · '+(step+1)+' of '+chapters.length,title,img,`<p>${body}</p><div class="actions">${step?'<button id="prev">Previous</button>':''}${step===chapters.length-1?'<a class="button" href="#lore">Explore Lore</a>':'<button class="button" id="next">Next chapter</button>'}</div>`);
-  if($('#prev'))$('#prev').onclick=()=>{step--;story()};
-  if($('#next'))$('#next').onclick=()=>{step++;story()};
-}
 // A fictional co-op puzzle for the portfolio.
 function hawk(player, color, shade, light) {
   return `<g class="hawk p${player}">
@@ -164,8 +151,8 @@ function mountPreview(root) {
 }
 
 
-$('#lore-demo').innerHTML=lorePreview();
-mountPreview($('#lore-demo'));
+const preview=$('#lore-demo');
+if(preview){preview.innerHTML=lorePreview();mountPreview(preview)}
 
 function render(label,title,img,body){
   article.innerHTML=(img==='lore'?lorePreview():img?'<img src="'+img+'.svg" alt="">':'')+'<div class="category">'+label+'</div><h2 tabindex="-1" id="title">'+title+'</h2>'+body;
@@ -185,7 +172,9 @@ function update(){
 function route(){
   menu(false);
   const key=location.hash.slice(1);
-  if(key==='story'){step=0;story();return}
+  if(key==='story'){location.replace('story.html');return}
+  if(key==='notes'){location.replace('research.html');return}
+  if($('#welcome') && ['sampling','coop','quotes'].includes(key)){location.replace('research.html#'+key);return}
   if(!Object.hasOwn(projects,key)){if(dialog.open)dialog.close();return}
   render(...projects[key]);
   if(key==='sampling'){$('#cap').oninput=update;update()}
@@ -198,26 +187,26 @@ function menu(open){
 }
 $('.menu').onclick=()=>menu(!$('#nav').classList.contains('open'));
 $('#nav').onclick=()=>menu(false);
-dialog.onclose=()=>{if(location.hash==='#story'||Object.hasOwn(projects,location.hash.slice(1)))history.replaceState(null,'',location.pathname+location.search)};
+dialog.onclose=()=>{if(Object.hasOwn(projects,location.hash.slice(1)))history.replaceState(null,'',location.pathname+location.search)};
 dialog.onclick=e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}};
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape')menu(false);
-  if(location.hash!=='#story')return;
-  if(e.key==='ArrowRight')$('#next')?.click();
-  if(e.key==='ArrowLeft')$('#prev')?.click();
 });
 function theme(light){
   document.documentElement.classList.toggle('light',light);
   $('.theme').setAttribute('aria-label',light?'Switch to dark theme':'Switch to light theme');
-  try{localStorage.setItem('theme',light?'light':'dark')}catch{}
+  try{localStorage.setItem('portfolio-theme',light?'light':'dark')}catch{}
 }
 $('.theme').onclick=()=>theme(!document.documentElement.classList.contains('light'));
-try{theme(localStorage.getItem('theme')==='light')}catch{}
+let initialLight=true;
+try{initialLight=localStorage.getItem('portfolio-theme')!=='dark'}catch{}
+theme(initialLight);
 window.addEventListener('hashchange',route);
 route();
 
 // Replay the original welcome on home visits. Project links always open directly.
 const welcome = $('#welcome');
+if(welcome){
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const introTitle = $('#hello-title');
 const introBody = $('#hello-text');
@@ -270,6 +259,7 @@ welcome.addEventListener('click',leaveWelcome);
 welcome.addEventListener('keydown',e=>{
   if(e.key==='Enter' || e.key===' '){e.preventDefault();leaveWelcome()}
 });
-$('#replay-intro').addEventListener('click',playWelcome);
+
 window.addEventListener('hashchange',finishWelcome);
-if(!location.hash || location.hash==='#top') playWelcome();
+if(!location.hash) playWelcome();
+}
