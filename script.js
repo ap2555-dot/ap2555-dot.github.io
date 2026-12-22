@@ -3,17 +3,11 @@ const gh = 'https://github.com/ap2555-dot/';
 const lab = gh+'review-evidence-lab';
 const projects = {
   lore:['Redtail Studios · Co-founder & CTO','Lore','lore',`
-    <p>Before we committed months to making a game, I wanted to know what players loved about similar games and what made them quit. We were spending five weeks trying to answer that question for a single idea.</p>
-    <h3>From a player comment to a game mechanic</h3>
-    <p>In our <a href="#coop">mobile game research</a>, I kept seeing requests to play with friends. I made the two-hawk puzzle above to illustrate the next step. Add a second player and one hawk can hold the switch while the other reaches the gem. The comment is fictional. The question I’d test is whether players want to depend on each other to solve a puzzle.</p>
-    <h3>Start with a one-line pitch</h3>
-    <p>I built Lore to connect that pitch to comparable games, player reviews and Twitch activity. A developer can question the comparison and follow a claim back to a player’s words. I built a web app and brought the workflow into Claude and ChatGPT.</p>
-    <h3>Why did a popular game have zero reviews?</h3>
-    <p>Our research step looked up reviews in a scheduled catalog. A developer could choose a perfectly good comparison that had never been cataloged. The interface made a missing lookup look like an empty market.</p>
-    <p>I added collection for the selected games, saved progress between requests and deduplicated reviews on refresh. If a source failed, we kept the last successful collection. I split the number saved from the number actually used in the analysis.</p>
-    <h3>What changed</h3>
-    <p>Our team could evaluate a concept in under two days. More than 100 developers have used Lore. When I interview developers, I pay particular attention to the parts of a report they still feel they have to verify themselves.</p>
-    <div class="actions"><a class="button" href="https://redtail-studios.com/connectors">Explore Lore</a><a href="#sampling">Try the sampling experiment</a></div>`],
+    <p>I co-founded Redtail Studios to make games. When I’m considering a game idea, I ask myself what I’d want to learn before spending a month building it.</p>
+    <p>As CTO, I build Lore, a research tool for game creators. I talk to developers about the decisions they face and turn those conversations into product features.</p>
+    <h3>Try a design idea</h3>
+    <p>The two hawks above are a fictional example I made for this portfolio. Select “Add player 2” and watch how a solo puzzle becomes a coordination challenge. Would you rather race a friend or rely on them to open the gate?</p>
+    <div class="actions"><a class="button" href="https://redtail-studios.com/connectors">Explore Lore</a></div>`],
   pulsecheck:['Independent project · Cloudflare','PulseCheck','pulse',`
     <p>“Thanks for looking into this. Our entire team still can’t log in.” I use examples like this one because a polite person can have a very urgent problem.</p>
     <h3>Three questions for each message</h3>
@@ -44,25 +38,25 @@ const projects = {
     <p>I was one of the intraday traders using the platform I helped build. If I wanted to compare today’s pattern with years of history, I had to be able to do it while the market was still moving.</p><h3>Two different engineering problems</h3>
     <p>I worked with a five-person team on a Snowflake analytics platform for exploring twenty years of five-minute charts. Separately I built a convolutional neural network to predict the next five minutes.</p>
     <p>Faster historical analysis was a practical win for the trading desk. Whether a forecast would have made money after transaction costs is a separate question. I don’t have a validated return to report.</p>`],
-  sampling:['Field note · Interactive','We saved 63,931 reviews. How many did the model see?','',`
-    <p>In one Lore run the answer was 200. We saved the reviews for five games and picked up to 40 examples from each, across ratings and dates. The largest archive held 37,800 reviews. The smallest held 210.</p>
-    <div class="lab"><label for="cap">Cap per game <output id="limit" for="cap">40</output></label><input id="cap" type="range" min="5" max="500" value="40" step="5"><div aria-live="polite" id="total"></div></div>
-    <p>Move the slider past 210. The smallest game runs out of examples. The others keep adding them. Only the 40-review setting reflects that run. The rest are simulations using the same archive sizes.</p>
-    <h3>What I’d put in a report</h3><p>“Players in three games described problems joining a session” can be checked against examples. “Most players have problems joining” would require a different sample. A balanced set gives a small game a voice, but it can’t tell us how common a problem is across all players.</p>
-    <div class="actions"><a class="button" href="${lab}">Reproduce the numbers</a><a href="#lore">Read about Lore</a></div>`],
-  quotes:['Field note · AI evaluation','The complaint inside a positive review','',`
-    <p>“My friends and I love this game. It still takes us ten minutes to join each other.”</p><p>I made up that example to illustrate an issue I ran into building Lore. If you only search negative reviews for friction, you miss the people who care enough to work around it.</p>
-    <h3>What I check</h3><p>I want to know whether the sample includes different ratings, whether the quoted words occur in the linked review, and whether the words actually support the claim. Those are three different tests.</p>
-    <p>A literal match catches invented wording. It can still pass “love this game” as evidence that joining a session is easy. I’d give a reviewer the full source, hide the star rating and ask them to judge that claim independently.</p><div class="actions"><a class="button" href="${lab}">Run the quote checks</a></div>`],
-  coop:['Field note · Game research','Would a puzzle game be better with two players?','',`
-    <p>While comparing five mobile game genres, I kept seeing requests for ways to play with friends. Social or cooperative play stood out in four genres. In idle games, progression speed stood out instead.</p>
-    <p>What caught my attention was the puzzle category. Several leading titles in the sample were built around playing alone. Maybe players wanted a shared puzzle. Maybe they just wanted to compare scores.</p>
-    <h3>The smallest test I’d run</h3><p>Give one player the clues and the other the controls. Then offer the same pair a second puzzle they can each solve alone. Watch whether they choose to coordinate again without a prompt.</p>
-    <p>I’d record second-round choices and where the conversation stalls. A review theme gave me a prototype to test. Demand for a whole game is still unproven.</p>`],
+  sampling:['Independent AI research · Interactive','Which café gets heard in an AI summary?','',`
+    <p>Imagine three cafés with 24, 96 and 240 reviews. I made up those counts for a simple experiment. If I limit how many reviews each café contributes to a summary, whose experience gets the most space?</p>
+    <div class="lab"><label for="cap">Maximum reviews per café <output id="limit" for="cap">12</output></label><input id="cap" type="range" min="1" max="240" value="12" step="1"><div aria-live="polite" id="total"></div></div>
+    <p>Start at 12. Each café contributes a third of the examples. Move past 24. The smallest café has given us every review it has, yet its share starts to fall.</p>
+    <h3>What I’d measure</h3>
+    <p>For a comparison of three cafés, equal space can be useful. To count how often the entire collection mentions slow service, I’d want the original mix. This demo counts examples only. Whether a model pays attention to each one is a separate experiment.</p>
+    <div class="actions"><a class="button" href="${lab}">Run the Python example</a><a href="#quotes">Test a quote</a></div>`],
+  quotes:['Independent AI research · Evaluation','The complaint inside a positive review','',`
+    <p>“I love the coffee. I waited twenty minutes to order.”</p><p>I wrote this fictional five-star review to test a small but important distinction. A model can quote “I love the coffee” perfectly and still be wrong if it uses that line to claim the service was quick.</p>
+    <h3>Two checks I’d run</h3><p>First I check that the excerpt appears in the cited review and belongs to the right café. Then I ask whether the full review supports the claim. For that second check, I’d hide the rating and ask two people to read the review independently.</p>
+    <div class="actions"><a class="button" href="${lab}">Run the quote checks</a></div>`],
+  coop:['Design exercise · Hypothetical','Would a puzzle game be better with two players?','',`
+    <p>Imagine a player says, “I wish we could play together.” Maybe they want to share a puzzle. Maybe they just want to compare scores. Those lead to very different games.</p>
+    <h3>The smallest test I’d run</h3><p>Give one player the clues and the other the controls. Then offer the same pair another round with a choice between playing together and solving separate puzzles.</p>
+    <p>I’d watch what they choose and ask why. I’d also swap roles to check whether one person had all the fun.</p>`],
   resume:['Résumé','Amritha Parimala','',`
     <p>Ithaca, NY · ap2555@cornell.edu · github.com/ap2555-dot</p>
     <h3>Cornell Johnson · MBA, May 2027</h3><p>STEM MBA · Digital Technology Immersion · Forté Fellow<br>VP, Internship Education · High Tech Club</p>
-    <h3>Redtail Studios · Co-founder & CTO</h3><p>Jan 2026 – present · Built Lore for game concept research across a catalog of 200,000+ Steam titles. Brought it to the web, Claude and ChatGPT. Cut internal concept research from five weeks to under two days.</p>
+    <h3>Redtail Studios · Co-founder & CTO</h3><p>Jan 2026 – present · Lead product and engineering for Lore, a research tool for game developers. Interview creators and build tools to help them decide what to prototype.</p>
     <h3>KevaAI · AI Product Manager Intern</h3><p>May – July 2026 · Worked with seven engineers and designers on home comparison, a grant calculator and an AI assistant for first-time buyers.</p>
     <h3>Guardant Health · Product Manager, NPI Lead</h3><p>July 2024 – July 2025 · Built an Amazon Bedrock prototype later implemented by three teams. Finance analysis time fell from a week to one or two days.</p>
     <h3>Novus · Platform Data Engineer I</h3><p>June 2023 – July 2024 · Worked with Guardant Health on requirements, production support and more than 40 releases.</p>
@@ -74,7 +68,7 @@ const chapters = [
   ['Bengaluru · 2019','I learned by teaching.','At Loonycorn I wrote examples for courses on Python, machine learning and Spark. I also traded intraday and built tools for our trading desk. It’s hard to ignore a clumsy workflow when you have to use it yourself.',''],
   ['Hyderabad · 2024','My client hired me.','At Novus I listened to Guardant Health teams explain what was breaking and worked on the fixes. Then I joined Guardant as a product manager. I still wanted to write the code, so I spent a hackathon building a tool Finance could question in plain English.','health'],
   ['Ithaca · 2025','I went back to school.','At Cornell Johnson I’m working toward my MBA. As VP of Internship Education for the High Tech Club, I’ve also had a very good reason to care about exactly which jobs our tracker misses.','ithaca'],
-  ['Redtail Studios · 2026','We wanted to make games.','We kept losing weeks to deciding which ones to build. That’s how Lore started. Today I’m the CTO, and my favorite part of the job is still sitting with a developer while they pick apart a report.','lore']
+  ['Redtail Studios · 2026','We wanted to make games.','I co-founded Redtail Studios. Today I’m the CTO, and my favorite part of the job is talking to developers about the games they want to make.','lore']
 ];
 const dialog=$('dialog'), article=$('article');
 let step=0;
@@ -84,7 +78,7 @@ function story(){
   if($('#prev'))$('#prev').onclick=()=>{step--;story()};
   if($('#next'))$('#next').onclick=()=>{step++;story()};
 }
-// A hypothetical co-op mechanic for the Lore research note.
+// A fictional co-op puzzle for the portfolio.
 function hawk(player, color, shade, light) {
   return `<g class="hawk p${player}">
     <g transform="translate(0 -1)">
@@ -109,7 +103,7 @@ function hawk(player, color, shade, light) {
 }
 
 function lorePreview() {
-  return `<div class="grove" role="group" aria-label="Lore co-op puzzle concept">
+  return `<div class="grove" role="group" aria-label="Fictional co-op puzzle">
     <svg viewBox="0 0 240 120" aria-hidden="true" shape-rendering="crispEdges">
       <g class="fireflies" fill="#ffec87">
         <path d="M26 49h1v4h-1zM25 50h3v1h-3zM118 33h2v2h-2zM157 58h1v1h-1zM71 75h2v2h-2zM213 30h2v2h-2zM121 87h2v2h-2zM57 48h2v2h-2z"/>
@@ -140,7 +134,7 @@ function lorePreview() {
         <path d="M166 49h6v2h-6zM168 47h2v6h-2zM197 32h6v2h-6zM199 30h2v6h-2zM212 61h6v2h-6zM214 59h2v6h-2zM182 73h6v2h-6zM184 71h2v6h-2zM171 68h2v2h-2zM209 42h2v2h-2z"/>
       </g>
     </svg>
-    <div class="thought" aria-live="polite"><strong>Sample player feedback</strong><span>“I wish we could play together.”</span></div>
+    <div class="thought" aria-live="polite"><strong>Fictional feedback</strong><span>“I wish we could play together.”</span></div>
     <button class="still" type="button" aria-label="Pause animation" title="Pause animation"><span aria-hidden="true"></span></button>
     <button class="join" type="button"><svg width="21" height="16" viewBox="0 0 21 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M3 1h15v2h2v5h1v7h-4v-2h-2v-2H6v2H4v2H0V8h1V3h2zm2 3v2H3v2h2v2h2V8h2V6H7V4zm8 3v2h2V7zm3-3v2h2V4z"/></svg><span>Add player 2</span></button>
   </div>`;
@@ -163,7 +157,7 @@ function mountPreview(root) {
     const coop=stage.classList.toggle('joined');
     const staticMode=reduced.matches || stage.classList.contains('paused');
     stage.classList.toggle('instant',staticMode);
-    stage.querySelector('.thought strong').textContent=coop?'Co-op idea':'Sample player feedback';
+    stage.querySelector('.thought strong').textContent=coop?'Co-op idea':'Fictional feedback';
     stage.querySelector('.thought span').textContent=coop?'One holds the switch. One flies through.':'“I wish we could play together.”';
     join.querySelector('span').textContent=coop?'Play solo':'Add player 2';
   };
@@ -182,9 +176,11 @@ function render(label,title,img,body){
 }
 function update(){
   const cap=Number($('#cap').value);
-  const count=[1395,4665,37800,210,19861].reduce((n,x)=>n+Math.min(cap,x),0);
+  const sizes=[24,96,240];
+  const selected=sizes.map(n=>Math.min(n,cap));
+  const count=selected.reduce((sum,n)=>sum+n,0);
   $('#limit').value=cap;
-  $('#total').innerHTML='<b>'+count.toLocaleString('en-US')+' examples</b>'+ (100*count/63931).toFixed(2)+'% of the archive · '+(100*Math.min(210,cap)/count).toFixed(1)+'% of examples from the smallest game';
+  $('#total').innerHTML='<b>'+count+' of 360 reviews</b>'+selected.join(' + ')+' selected · '+(100*selected[0]/count).toFixed(1)+'% from the smallest café';
 }
 function route(){
   menu(false);
