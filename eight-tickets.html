@@ -1,13 +1,14 @@
 <!doctype html>
-<html lang="en"><head>
+<html lang="en" class="light"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Eight tickets and a different answer · Amritha Parimala</title>
 <meta name="description" content="A bike-share example showing how the mix of channels can change an AI summary.">
 <link rel="canonical" href="https://ap2555-dot.github.io/eight-tickets.html"><link rel="icon" href="mark.svg">
-<script>try{if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('light')}catch{}</script>
+<link rel="stylesheet" href="type.css">
+<script>try{document.documentElement.classList.toggle('light',localStorage.getItem('portfolio-theme')!=='dark')}catch{}</script>
 <style>*{box-sizing:border-box}
-:root{--bg:#0d101d;--card:#161c2b;--ink:#f7f6f1;--soft:#bdc6d9;--rule:#354056;--accent:#c7fa7e;--other:#9acbff;--ui:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color-scheme:dark}
-:root.light{--bg:#f6f7fb;--card:white;--ink:#161c2b;--soft:#46526b;--rule:#c6cedb;--accent:#386317;--other:#185b9b;color-scheme:light}
+:root{--bg:#0d101d;--card:#161c2b;--ink:#f7f6f1;--soft:#bdc6d9;--rule:#354056;--accent:#c7fa7e;--other:#9acbff;--ui:"DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color-scheme:dark}
+:root.light{--bg:#fff;--card:white;--ink:#161c2b;--soft:#46526b;--rule:#c6cedb;--accent:#386317;--other:#185b9b;color-scheme:light}
 body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.65 Georgia,serif}
 a{color:var(--accent);text-underline-offset:.19em;text-decoration-thickness:1px}
 a:hover{text-decoration-thickness:2px}
@@ -20,7 +21,7 @@ header button{border-radius:50%;width:34px;height:34px;padding:0;font-size:21px}
 main{max-width:850px;width:89%;margin:clamp(35px,6vw,78px) auto}
 .top{margin-bottom:40px}
 .tag,figcaption,.over{font:600 12px/1.4 ui-monospace,Menlo,monospace;letter-spacing:1.4px;text-transform:uppercase;color:var(--accent)}
-h1{font:650 clamp(39px,6.5vw,72px)/1.03 var(--ui);letter-spacing:-.055em;margin:17px 0 24px;text-wrap:balance;max-width:830px}
+h1{font:650 clamp(32px,4.5vw,52px)/1.03 var(--ui);letter-spacing:-.055em;margin:17px 0 24px;text-wrap:balance;max-width:830px}
 .by{font:16px/1.55 var(--ui);color:var(--soft);border-top:1px solid var(--rule);padding-top:17px}
 .by b{color:var(--ink)}
 article{max-width:685px;margin:auto}
@@ -79,7 +80,7 @@ footer a:last-child{text-align:right}
 @media(max-width:560px){.fork+.fork:before{left:calc(75% + 3px)}}
 </style></head>
 <body>
-<header><a href="./#notes"><img alt="" src="mark.svg" width="31">Amritha Parimala</a><a href="./#notes">Research</a><button id="theme" aria-label="Switch color theme">◐</button></header>
+<header><a href="./#top"><img alt="" src="mark.svg" width="31">Amritha Parimala</a><a href="research.html">Research</a><button id="theme" aria-label="Switch color theme">◐</button></header>
 <main><div class="top"><div class="tag">Independent research / Sampling</div>
 <h1>Eight tickets and a different answer</h1>
 <div class="by"><b>Amritha Parimala</b> &nbsp;·&nbsp; December 22, 2026</div></div>
@@ -136,10 +137,10 @@ footer a:last-child{text-align:right}
 <p>With only the sample, I’d substitute the two observed rates and show uncertainty around the estimate. This correction depends on how I selected tickets within each channel. If I’d asked a support lead to send me the angriest calls, weighting by channel couldn’t undo that choice.</p>
 <p>There’s one more thing I’d ask before sending the chart to anyone. Did the rider who called about a refund also open a ticket in the app? If so, I’ve counted two tickets correctly. I still have no idea how many people were charged twice.</p>
 </article></main>
-<footer><a href="./#notes">← All research</a><a href="quote-found.html">How a real quote can back a bad answer →</a></footer>
+<footer><a href="research.html">← All research</a><a href="quote-found.html">How a real quote can back a bad answer →</a></footer>
 <script>
 const el=id=>document.getElementById(id);
-el('theme').onclick=()=>{const light=document.documentElement.classList.toggle('light');try{localStorage.setItem('theme',light?'light':'dark')}catch{}};
+el('theme').onclick=()=>{const light=document.documentElement.classList.toggle('light');try{localStorage.setItem('portfolio-theme',light?'light':'dark')}catch{}};
 const buttons=Array.from(document.querySelectorAll('[data-n]'));
 function select(n){buttons.forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.n)===n?'true':'false'))}
 buttons.forEach(b=>b.onclick=()=>show(Number(b.dataset.n)));
